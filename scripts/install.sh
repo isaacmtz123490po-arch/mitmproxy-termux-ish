@@ -7,7 +7,12 @@ mkdir -p "$ROOT"
 if [ -n "${TERMUX_VERSION:-}" ] || [ -d "${PREFIX:-/nonexistent}/com.termux" ]; then
   command -v pkg >/dev/null 2>&1 || { echo "No encuentro pkg de Termux." >&2; exit 1; }
   pkg update
-  pkg install -y python openssl libffi clang make pkg-config rust
+  pkg install -y python python-cryptography openssl libffi clang make pkg-config rust
+  # Termux builds for Android; expose the device API level to maturin/Rust if a source build is needed.
+  if command -v getprop >/dev/null 2>&1; then
+    API_LEVEL="$(getprop ro.build.version.sdk 2>/dev/null | tr -cd '0-9' || true)"
+    [ -z "$API_LEVEL" ] || export ANDROID_API_LEVEL="$API_LEVEL"
+  fi
   PYTHON=python
 elif command -v apk >/dev/null 2>&1; then
   echo "Entorno Alpine/iSH: primero intento el paquete nativo de Alpine." >&2
@@ -23,7 +28,7 @@ else
   exit 1
 fi
 
-"$PYTHON" -m venv "$VENV" || {
+"$PYTHON" -m venv --system-site-packages "$VENV" || {
   echo "No se pudo crear el entorno virtual de Python." >&2
   exit 1
 }

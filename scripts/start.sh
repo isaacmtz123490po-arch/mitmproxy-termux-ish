@@ -22,5 +22,22 @@ if [ -z "$BIN" ] || [ ! -x "$BIN" ]; then
   exit 1
 fi
 mkdir -p "$HOME/.mitmproxy"
+
+# Brief, portable terminal animation; disable it when output is redirected or NO_COLOR is set.
+if [ -t 1 ] && [ -z "${NO_COLOR:-}" ]; then
+  printf 'Iniciando mitmproxy '
+  i=0
+  frames='|/-\\'
+  while [ "$i" -lt 8 ]; do
+    frame=$(printf '%s' "$frames" | cut -c $((i % 4 + 1)))
+    printf '\rIniciando mitmproxy %s' "$frame"
+    sleep 0.12
+    i=$((i + 1))
+  done
+  printf '\rIniciando mitmproxy... listo.\n'
+else
+  echo "Iniciando mitmproxy..."
+fi
+
 echo "Proxy en $HOST:$PORT. Al primer inicio mitmproxy crea su CA en ~/.mitmproxy/. Para detenerlo: Ctrl+C."
 exec "$BIN" --set confdir="$HOME/.mitmproxy" --listen-host "$HOST" --listen-port "$PORT"

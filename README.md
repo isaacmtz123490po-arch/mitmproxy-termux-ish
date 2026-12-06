@@ -32,7 +32,7 @@ El instalador prueba primero el paquete Alpine `mitmproxy` y, si no está dispon
 
 ## Asistente local de programación (solo Termux)
 
-La función es opcional y va separada del proxy. Instala llama.cpp con el paquete de Termux:
+La función es opcional y va separada del proxy. El asistente está configurado como tutor: explica el código paso a paso, ayuda a depurar y puede proponer ejercicios. No modifica ni entrena el modelo y no conserva aprendizaje entre sesiones. Instala llama.cpp con el paquete de Termux:
 
 ```sh
 sh scripts/install-coder.sh
@@ -44,6 +44,6 @@ Consigue por tu cuenta un modelo compatible en formato GGUF, respetando su licen
 sh scripts/coder.sh /ruta/al/modelo.gguf
 ```
 
-También puedes definir `LLAMA_MODEL` y ejecutar el script sin argumento. Los modelos pueden ocupar varios GB; elige un modelo pequeño/cuántico que quepa en la RAM disponible y conserva espacio para Android. La velocidad y compatibilidad varían según el dispositivo. El modelo y las conversaciones se procesan localmente por llama.cpp; el script no descarga ni envía conversaciones a un servicio remoto.
+También puedes definir `LLAMA_MODEL` y ejecutar el script sin argumento. Los modelos pueden ocupar varios GB; elige un modelo pequeño/cuántico que quepa en la RAM disponible y conserva espacio para Android. El contexto predeterminado es de 4096 tokens; si falta memoria, usa `LLAMA_CTX_SIZE=2048 sh scripts/coder.sh /ruta/al/modelo.gguf`. La velocidad y compatibilidad varían según el dispositivo. El modelo y las conversaciones se procesan localmente por llama.cpp; el script no descarga ni envía conversaciones a un servicio remoto.
 
 iSH no está incluido para el asistente de IA: por sus límites de emulación/compatibilidad no prometemos que pueda ejecutar llama.cpp. El resto del repo sigue separado.

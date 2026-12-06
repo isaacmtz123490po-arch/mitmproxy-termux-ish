@@ -9,7 +9,7 @@ sh scripts/install.sh
 sh scripts/start.sh
 ```
 
-El proxy escucha por defecto en `127.0.0.1:8080`, solo en el dispositivo. Para permitir conexiones desde la red local, usa `sh scripts/start.sh --lan`; úsalo únicamente en una red de confianza y con dispositivos propios o autorizados.
+El arranque muestra una animación breve en terminales interactivas. El proxy escucha por defecto en `127.0.0.1:8080`, solo en el dispositivo. Para permitir conexiones desde la red local, usa `sh scripts/start.sh --lan`; úsalo únicamente en una red de confianza y con dispositivos propios o autorizados.
 
 Exporta el certificado público después de iniciar mitmproxy una vez:
 

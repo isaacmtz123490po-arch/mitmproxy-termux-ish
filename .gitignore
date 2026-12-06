@@ -4,3 +4,6 @@
 *.pfx
 certs/
 .venv/
+# Large local model files — never commit models
+*.gguf
+models/

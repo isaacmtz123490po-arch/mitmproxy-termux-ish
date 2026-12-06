@@ -32,7 +32,7 @@ El instalador prueba primero el paquete Alpine `mitmproxy` y, si no está dispon
 
 ## Asistente local de programación (solo Termux)
 
-La función es opcional y va separada del proxy. El asistente está configurado como tutor: explica el código paso a paso, ayuda a depurar y puede proponer ejercicios. No modifica ni entrena el modelo y no conserva aprendizaje entre sesiones. Instala llama.cpp con el paquete de Termux:
+La función es opcional y va separada del proxy. El asistente está configurado como tutor: explica el código paso a paso, ayuda a depurar y puede proponer ejercicios. No hay aprendizaje ilimitado ni reentrenamiento automático; su capacidad depende del modelo, el hardware, la memoria disponible y su licencia. Para darle continuidad entre sesiones, el script usa un archivo local de apuntes que tú controlas: esos apuntes se añaden como contexto en cada inicio y no se suben al repo. Edita tus apuntes con `sh scripts/coder-notes.sh`. No guardes secretos en ellos. Instala llama.cpp con el paquete de Termux:
 
 ```sh
 sh scripts/install-coder.sh

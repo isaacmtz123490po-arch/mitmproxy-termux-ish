@@ -7,3 +7,6 @@ certs/
 # Large local model files — never commit models
 *.gguf
 models/
+# Generated local study prompt; not needed in the repository
+coder-active-prompt.txt
+coder-learning-notes.txt
